@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AWS SAA-C03 퀴즈</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+  <!-- ========== 시작 화면 ========== -->
+  <div id="screen-start" class="screen active">
+    <h1 class="title">AWS SAA-C03<br><span class="subtitle">퀴즈</span></h1>
+
+    <div class="card">
+      <h2>모드 선택</h2>
+      <div class="mode-options">
+        <label class="mode-option selected" data-mode="all">
+          <input type="radio" name="mode" value="all" checked>
+          <span class="mode-label">전체 풀기</span>
+          <span class="mode-desc">1번부터 순서대로</span>
+        </label>
+        <label class="mode-option" data-mode="random">
+          <input type="radio" name="mode" value="random">
+          <span class="mode-label">랜덤</span>
+          <span class="mode-desc">전체 문제 셔플</span>
+        </label>
+        <label class="mode-option" data-mode="start">
+          <input type="radio" name="mode" value="start">
+          <span class="mode-label">번호 지정</span>
+          <span class="mode-desc">N번부터 시작</span>
+        </label>
+        <label class="mode-option" data-mode="range">
+          <input type="radio" name="mode" value="range">
+          <span class="mode-label">범위 지정</span>
+          <span class="mode-desc">FROM ~ TO</span>
+        </label>
+        <label class="mode-option" data-mode="retry">
+          <input type="radio" name="mode" value="retry">
+          <span class="mode-label">오답 재도전</span>
+          <span class="mode-desc">틀린 문제만</span>
+        </label>
+      </div>
+
+      <!-- 모드별 추가 입력 -->
+      <div id="input-start" class="mode-input hidden">
+        <label>시작 번호
+          <input type="number" id="start-number" min="1" placeholder="예: 100">
+        </label>
+      </div>
+      <div id="input-range" class="mode-input hidden">
+        <label>시작
+          <input type="number" id="range-from" min="1" placeholder="1">
+        </label>
+        <label>끝
+          <input type="number" id="range-to" min="1" placeholder="50">
+        </label>
+      </div>
+
+      <div class="options-row">
+        <label class="toggle-label">
+          <input type="checkbox" id="opt-shuffle">
+          <span>랜덤 섞기</span>
+        </label>
+        <label class="count-label">
+          최대 문제 수
+          <input type="number" id="opt-count" min="1" placeholder="전체">
+        </label>
+      </div>
+
+      <div id="start-error" class="error-msg hidden"></div>
+
+      <button id="btn-start" class="btn-primary">퀴즈 시작</button>
+    </div>
+
+    <p class="footer-info">총 <span id="total-count">-</span>문제 수록</p>
+  </div>
+
+  <!-- ========== 퀴즈 진행 화면 ========== -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <div class="progress-info">
+        <span id="q-number" class="q-number">Q1</span>
+        <span id="q-progress" class="q-progress">1 / 20</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <div id="q-multi-tag" class="multi-tag hidden">2개 선택</div>
+
+    <div id="q-question" class="question-text"></div>
+
+    <div id="q-choices" class="choices-container"></div>
+
+    <button id="btn-submit" class="btn-primary hidden">확인</button>
+
+    <div id="q-feedback" class="feedback hidden"></div>
+
+    <div id="q-actions" class="quiz-actions hidden">
+      <button id="btn-next" class="btn-primary">다음 문제</button>
+      <button id="btn-quit" class="btn-secondary">종료</button>
+    </div>
+  </div>
+
+  <!-- ========== 결과 화면 ========== -->
+  <div id="screen-result" class="screen">
+    <h1 class="title">결과</h1>
+
+    <div class="result-card">
+      <div class="result-row">
+        <span>푼 문제</span>
+        <span id="r-total" class="result-value">0</span>
+      </div>
+      <div class="result-row">
+        <span>정답</span>
+        <span id="r-correct" class="result-value correct">0</span>
+      </div>
+      <div class="result-row">
+        <span>오답</span>
+        <span id="r-wrong" class="result-value wrong">0</span>
+      </div>
+      <div class="result-row result-highlight">
+        <span>정답률</span>
+        <span id="r-percent" class="result-value">0%</span>
+      </div>
+    </div>
+
+    <div id="r-wrong-list" class="wrong-list hidden">
+      <h3>틀린 문제</h3>
+      <p id="r-wrong-numbers"></p>
+    </div>
+
+    <div class="result-actions">
+      <button id="btn-retry-wrong" class="btn-primary hidden">오답만 다시 풀기</button>
+      <button id="btn-home" class="btn-secondary">처음으로</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

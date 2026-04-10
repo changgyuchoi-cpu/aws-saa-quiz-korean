@@ -1,0 +1,9 @@
+{
+  "name": "AWS SAA-C03 퀴즈",
+  "short_name": "SAA 퀴즈",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0d1117",
+  "theme_color": "#0d1117",
+  "icons": []
+}

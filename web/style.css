@@ -1,0 +1,494 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-hover: #1c2333;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --cyan: #00d7ff;
+  --green: #3fb950;
+  --red: #f85149;
+  --yellow: #d29922;
+  --radius: 12px;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== Screens ===== */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 600px;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 32px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ===== Typography ===== */
+.title {
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--cyan);
+  margin-top: 24px;
+}
+
+.subtitle {
+  font-weight: 400;
+  font-size: 1.2rem;
+  color: var(--text-dim);
+}
+
+.footer-info {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* ===== Card ===== */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.card h2 {
+  font-size: 1rem;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+
+/* ===== Mode Options ===== */
+.mode-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mode-option {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.mode-option:hover {
+  background: var(--surface-hover);
+}
+
+.mode-option.selected {
+  border-color: var(--cyan);
+  background: rgba(0, 215, 255, 0.06);
+}
+
+.mode-option input[type="radio"] {
+  display: none;
+}
+
+.mode-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.mode-desc {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 2px;
+}
+
+/* ===== Mode Inputs ===== */
+.mode-input {
+  display: flex;
+  gap: 12px;
+}
+
+.mode-input label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+.mode-input input,
+.count-label input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.mode-input input:focus,
+.count-label input:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+/* ===== Options Row ===== */
+.options-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.toggle-label input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cyan);
+}
+
+.count-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  flex: 1;
+  min-width: 160px;
+}
+
+.count-label input {
+  width: 80px;
+}
+
+/* ===== Error ===== */
+.error-msg {
+  color: var(--red);
+  font-size: 0.85rem;
+  padding: 8px 12px;
+  background: rgba(248, 81, 73, 0.1);
+  border-radius: 8px;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  background: var(--cyan);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s;
+  width: 100%;
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-primary:active {
+  opacity: 0.7;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-dim);
+  color: var(--text);
+}
+
+/* ===== Quiz Header ===== */
+.quiz-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.q-number {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cyan);
+}
+
+.q-progress {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--cyan);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  width: 0%;
+}
+
+/* ===== Multi Tag ===== */
+.multi-tag {
+  display: inline-block;
+  background: rgba(210, 153, 34, 0.15);
+  color: var(--yellow);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  align-self: flex-start;
+}
+
+/* ===== Question ===== */
+.question-text {
+  font-size: 1.05rem;
+  line-height: 1.65;
+  padding: 8px 0;
+}
+
+/* ===== Choices ===== */
+.choices-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+  min-height: 48px;
+}
+
+.choice-btn:hover:not(.disabled) {
+  background: var(--surface-hover);
+  border-color: var(--text-dim);
+}
+
+.choice-btn.selected {
+  border-color: var(--cyan);
+  background: rgba(0, 215, 255, 0.08);
+}
+
+.choice-btn.disabled {
+  cursor: default;
+}
+
+.choice-btn.correct {
+  border-color: var(--green);
+  background: rgba(63, 185, 80, 0.1);
+}
+
+.choice-btn.correct .choice-key {
+  color: var(--green);
+}
+
+.choice-btn.wrong {
+  border-color: var(--red);
+  background: rgba(248, 81, 73, 0.08);
+  color: var(--text-dim);
+}
+
+.choice-btn.wrong .choice-key {
+  color: var(--red);
+}
+
+.choice-btn.dim {
+  opacity: 0.4;
+}
+
+.choice-key {
+  font-weight: 800;
+  color: var(--yellow);
+  min-width: 20px;
+  flex-shrink: 0;
+}
+
+.choice-text {
+  flex: 1;
+}
+
+/* ===== Feedback ===== */
+.feedback {
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.feedback.correct {
+  background: rgba(63, 185, 80, 0.12);
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+
+.feedback.wrong {
+  background: rgba(248, 81, 73, 0.1);
+  color: var(--red);
+  border: 1px solid var(--red);
+}
+
+/* ===== Quiz Actions ===== */
+.quiz-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.quiz-actions .btn-primary {
+  flex: 3;
+}
+
+.quiz-actions .btn-secondary {
+  flex: 1;
+}
+
+/* ===== Result ===== */
+.result-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
+.result-row:last-child {
+  border-bottom: none;
+}
+
+.result-highlight {
+  background: rgba(0, 215, 255, 0.04);
+}
+
+.result-value {
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.result-value.correct {
+  color: var(--green);
+}
+
+.result-value.wrong {
+  color: var(--red);
+}
+
+.wrong-list {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+
+.wrong-list h3 {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.wrong-list p {
+  color: var(--red);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== Utility ===== */
+.hidden {
+  display: none !important;
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}

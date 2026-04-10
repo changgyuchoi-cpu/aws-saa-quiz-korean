@@ -1,0 +1,7 @@
+*.pdf
+memo.md
+plan.md
+README.md
+wrong_answers.json
+__pycache__/
+.claude/
