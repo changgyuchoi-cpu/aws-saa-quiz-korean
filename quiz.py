@@ -163,6 +163,17 @@ def ask_question(q: dict, idx: int, total: int) -> bool | None:
         )
         console.print(result_table)
 
+    # 해설 출력
+    explanation = q.get("explanation", "").strip()
+    if explanation:
+        console.print(
+            Panel(Text(explanation, style="white"),
+                  title="[bold yellow]해설[/bold yellow]",
+                  border_style="yellow", padding=(1, 2))
+        )
+    else:
+        console.print("[dim]해설이 제공되지 않은 문제입니다.[/dim]")
+
     return correct
 
 
